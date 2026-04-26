@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="add-student.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Add New Student</h1>
+        <p id="successMessage" style="display:none; color: green; font-weight:bold; margin-top:10px;">
+            Student saved successfully!
+        </p>  
+        <p id="showID" style="font-size:18px;font-weight:bold;color:green;display:none">
+            Student ID: 
+            <span id="studentID"></span>
+            <button onclick="copyID()" style="margin-left:10px;padding:5px 10px;cursor:pointer;">
+                Copy
+            </button>
+        </p>        
+        <form id="studentForm">
+            <label for="name">Student Name</label>
+            <input type="text" id="name" placeholder="Enter student name" required>
+
+            <label for="year">Year</label>
+            <select id="year" required>
+              <option value="">Select Year</option>
+              <option>2026</option>
+              <option>2027</option>
+              <option>2028</option>
+              <option>2029</option>
+              <option>2030</option>
+              <option>2031</option>
+              <option>2032</option>
+              <option>2033</option>
+              <option>2034</option>
+              <option>2035</option>
+            </select>
+
+            <label for="term">Term</label>
+<select id="term" required>
+    <option value="">Select Term</option>
+    <option value="Term 1">Term 1</option>
+    <option value="Term 2">Term 2</option>
+    <option value="Term 3">Term 3</option>
+</select>
+
+            <label for="class">Class</label>
+            <select id="class" required>
+                <option value="">Select Class</option>
+                <option value="JHS1">JHS1</option>
+                <option value="JHS2">JHS2</option>
+                <option value="JHS3">JHS3</option>
+            </select>
+
+               
+            <label for="photo">Passport Photo</label>
+            <input type="file" id="photo" accept="image/*">
+            <h2>Enter Results</h2>
+
+            <table class="results-table">
+            <thead>
+            <tr>
+                <th>Subject</th>
+                <th>10</th>
+                <th>10</th>
+                <th>10</th>
+                <th>30%</th>
+                <th>Exam<br>(100)</th>
+                <th>70%</th>
+                <th>Total<br>100%</th>
+                <th>Grade</th>
+                <th>Remark</th>
+            </tr>
+            </thead>
+            
+            <tbody>
+
+                <tr data-subject="Mathematics">
+                <td>Mathematics</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="Mathematics"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+               
+                <tr data-subject="English">
+                <td>EnglishLanguage</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="English"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+                
+                <tr data-subject="IntegratedScience">
+                <td>IntegratedScience</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="IntegratedScience"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+                
+                <tr data-subject="SocialStudies">
+                <td>SocialStudies</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="SocialStudies"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+                
+                <tr data-subject="RME">
+                <td>RME</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="RME"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+                
+                <tr data-subject="CareerTechnology">
+                <td>CareerTechnology</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="CareerTechnology"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+
+                <tr data-subject="Computing">
+                <td>Computing</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="Computing"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+
+                <tr data-subject="CreativeArt">
+                <td>CreativeArt</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="CreativeArt"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+                
+                <tr data-subject="GhanaianLanguage">
+                <td>GhanaianLanguage</td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td><input type="number" min="0" max="10" class="ca"></td>
+                <td class="ca-total">0</td>
+                <td><input type="number" min="0" max="100" class="exam"></td>
+                <td class="exam-total">0</td>
+                <td><input type="hidden" id="GhanaianLanguage"><span class="final">0</span></td>
+                <td class="grade">-</td>
+                <td class="remark">-</td>
+                </tr>
+                
+                </tbody>
+                
+            </table>
+            
+
+            <button type="submit">Save Student</button>
+        </form>
+    </div>
+
+<script src="add-student.js"></script>
+</body>
+</html>

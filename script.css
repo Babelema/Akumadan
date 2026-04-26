@@ -1,0 +1,21 @@
+// TEMPORARY stored login details (you can change these)
+localStorage.setItem("username", "admin");
+localStorage.setItem("email", "admin@gmail.com");
+localStorage.setItem("password", "12345");
+
+function login() {
+    let inputUser = document.getElementById("username").value;
+    let inputEmail = document.getElementById("email").value;
+    let inputPass = document.getElementById("password").value;
+
+    let savedUser = localStorage.getItem("username");
+    let savedEmail = localStorage.getItem("email");
+    let savedPass = localStorage.getItem("password");
+
+    if (inputUser === savedUser && inputEmail === savedEmail && inputPass === savedPass) {
+        // Redirect to dashboard
+        window.location.href = "dashboard.html";
+    } else {
+        document.getElementById("message").innerText = "Incorrect login details!";
+    }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students List</title>
+    <link rel="stylesheet" href="students-list.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Students List</h1>
+
+        <div id="classSelection">
+            <h2>Select Class</h2>
+            <div class="class-buttons"></div>
+        </div>
+
+        <div id="yearSelection" style="display:none;">
+            <h2>Select Year</h2>
+            <div class="year-buttons"></div>
+            <button onclick="backToClass()" class="back-btn">Back to Classes</button>
+        </div>
+
+        <div id="termSelection" style="display:none;">
+    <h2>Select Term</h2>
+    <div class="term-buttons"></div>
+    <button onclick="backToYear()" class="back-btn">Back to Years</button>
+</div>
+
+        <div id="studentsTableContainer" style="display:none;">
+            <h2>Students</h2>
+            <input type="text" id="searchInput" placeholder="Search by name or ID">
+            <table id="studentsTable">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button onclick="backToYear()" class="back-btn">Back to Years</button>
+        </div>
+    </div>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+      
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+          apiKey: "AIzaSyDab12_0u71A1kts2W7fJl9m8DLDSyRMC4",
+          authDomain: "reportcardgenerator-b747e.firebaseapp.com",
+          projectId: "reportcardgenerator-b747e",
+          storageBucket: "reportcardgenerator-b747e.firebasestorage.app",
+          messagingSenderId: "159694209572",
+          appId: "1:159694209572:web:c1dcb635202c88852bceb1"
+        };
+      
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+      </script>
+    <script src="students-list.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reset Password</title>
+
+<style>
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#004aad;
+    font-family:Arial;
+}
+
+.box{
+    background:white;
+    padding:40px;
+    width:430px;
+    border-radius:10px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:5px;
+    border:1px solid gray;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    background:#004aad;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#00337a;
+}
+
+.success{color:green;display:none;}
+.error{color:red;display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Reset Password</h2>
+    <p>Enter your admin email</p>
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <button onclick="reset()">Send Reset Link</button>
+
+    <p class="success" id="success">Reset Email Sent! Check Inbox</p>
+    <p class="error" id="error"></p>
+
+    <p style="color:#004aad;cursor:pointer" onclick="window.location='login.html'">
+        Back to Login
+    </p>
+</div>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+    import { getAuth, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+    
+    const firebaseConfig = {
+        apiKey: "AIzaSyDab12_0u71A1kts2W7fJl9m8DLDSyRMC4",
+        authDomain: "reportcardgenerator-b747e.firebaseapp.com",
+        projectId: "reportcardgenerator-b747e",
+        storageBucket: "reportcardgenerator-b747e.firebasestorage.app",
+        messagingSenderId: "159694209572",
+        appId: "1:159694209572:web:c1dcb635202c88852bceb1"
+    };
+    
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    
+    const success = document.getElementById("success");
+    const error = document.getElementById("error");
+    
+    window.reset = function(){
+        const email = document.getElementById("email").value;
+    
+        sendPasswordResetEmail(auth, email)
+        .then(()=>{
+            success.style.display="block";
+            error.style.display="none";
+        })
+        .catch(err=>{
+            error.style.display="block";
+            error.textContent = err.message;
+        })
+    }
+    </script>
+    
+</body>
+</html>

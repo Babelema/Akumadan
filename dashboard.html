@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - School Report App</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="add-student.html">Add Student</a></li>
+            <li><a href="generate-report.html">Generate Report</a></li>
+            <li><a href="student-list.html">Students List</a></li>
+            <li><a href="#">Settings</a></li>
+        </ul>
+    </div>
+    <main class="main-content">
+    <div class="hero">
+        <div class="hero-card">
+            <img src="images.png" alt="School Logo" class="hero-logo">
+    
+            <h1 class="school-name">
+                AKUMADAN ENGLISH & ARABIC JHS
+            </h1>
+    
+            <p class="hero-subtitle">
+                School Management & Report System
+            </p>
+    
+            <div class="hero-divider"></div>
+    
+            <p class="hero-welcome">
+                Welcome 👋 <br>
+                Select an option from the menu to begin.
+            </p>
+        </div>
+    </div>   
+    <!-- QUICK ACTIONS -->
+<div class="quick-actions">
+
+    <div class="action-card" onclick="location.href='add-student.html'">
+        <div class="action-icon">👨‍🎓</div>
+        <h3>Add Student</h3>
+        <p>
+            Register a new student, upload passport photo,
+            enter continuous assessment and exam scores.
+        </p>
+        <span class="action-link">Go to Add Student →</span>
+    </div>
+
+    <div class="action-card" onclick="location.href='generate-report.html'">
+        <div class="action-icon">📄</div>
+        <h3>Generate Report</h3>
+        <p>
+            Enter a student ID to view, print,
+            and download academic report cards.
+        </p>
+        <span class="action-link">Generate Report →</span>
+    </div>
+<!-- STATS OVERVIEW -->
+<div class="stats-grid">
+
+    <div class="stat-box">
+        <h2 id="totalStudents">0</h2>
+        <p>Total Students</p>
+    </div>
+
+    <div class="stat-box">
+        <h2 id="jhs1Count">0</h2>
+        <p>JHS 1 Students</p>
+    </div>
+
+    <div class="stat-box">
+        <h2 id="jhs2Count">0</h2>
+        <p>JHS 2 Students</p>
+    </div>
+
+    <div class="stat-box">
+        <h2 id="jhs3Count">0</h2>
+        <p>JHS 3 Students</p>
+    </div>
+    <!-- RECENT STUDENTS -->
+<div class="recent-section">
+    <h3>Recently Added Students</h3>
+    <ul id="recentStudents"></ul>
+</div>
+</main>     
+    <button id="logoutBtn" class="logout">Logout</button>
+    
+
+
+<script src="dashboard.js"></script>
+</body>
+</html>

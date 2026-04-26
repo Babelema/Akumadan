@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <title>Generate Report</title>
+    <style>
+        .report-logo {
+    width: 250px;
+    height: 250px;
+    margin-bottom: 50px;
+}
+      body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 20px; }
+      .container { background: white; padding: 20px; width: 900px; margin: auto; border-radius: 8px; box-shadow: 0 0 10px #aaa; }
+      h2 { text-align: center; margin-bottom: 20px; }
+      .input-box { margin-bottom: 20px; }
+      input { padding: 10px; width: 60%; font-size: 16px; }
+      button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 6px; }
+      button:hover { background: #3b8e3e; }
+      .report-card { margin-top: 20px; border: 2px solid #333; padding: 20px; background: white; }
+      .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; }
+      .passport { width: 120px; height: 120px; border: 1px solid #000; float: right; object-fit: cover; }
+      table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+      table, th, td { border: 1px solid black; }
+      th, td { padding: 8px; font-size: 16px; text-align: center; }
+      .print-btn { margin-top: 20px; background: #1a73e8; }
+      .remarks { margin-top: 10px; }
+      @media print { button, input { display: none; } body { background: white; } .container { box-shadow: none; } }
+    </style>
+    </head>
+    <body>
+    <div class="container">
+      <h2>Generate Student Report</h2>
+    
+      <div class="input-box">
+        <input type="text" id="searchID" placeholder="Enter Student ID">
+        <button onclick="generateReport()">Generate</button>
+      </div>
+    
+      <div id="reportArea"></div>
+    </div>
+    
+    <script>
+        function generateReport() {
+            const id = document.getElementById("searchID").value.trim();
+            if (!id) {
+                alert("Please enter a Student ID");
+                return;
+            }
+        
+            const students = JSON.parse(localStorage.getItem("studentsDB") || "[]");
+            const student = students.find(s => s.id === id);
+        
+            if (!student) {
+                alert("Student not found!");
+                return;
+            }
+        
+            /* ===============================
+               BUILD SUBJECT ROWS
+               =============================== */
+            let subjectsHTML = "";
+            let totalScore = 0;
+            let subjectCount = 0;
+        
+            for (let subject in student.subjects) {
+                const data = student.subjects[subject];
+        
+                totalScore += Number(data.score);
+                subjectCount++;
+        
+                subjectsHTML += `
+                    <tr>
+                        <td>${subject}</td>
+                        <td>${data.score}</td>
+                        <td>${data.grade}</td>
+                        <td>${data.remark}</td>
+                    </tr>
+                `;
+            }
+        const averageScore = (totalScore / Object.keys(student.results).length).toFixed(2);
+    
+        // Position in class
+        const sameClass = students.filter(s => s.year === student.year && s.class === student.class);
+        sameClass.sort((a,b) => {
+            let aTotal = Object.values(a.results).reduce((sum,v)=>sum+Number(v||0),0);
+            let bTotal = Object.values(b.results).reduce((sum,v)=>sum+Number(v||0),0);
+            return bTotal - aTotal; // descending
+        });
+        const position = sameClass.findIndex(s => s.id===id)+1;
+    
+        document.getElementById("reportArea").innerHTML = `
+            <div class="report-card">
+                <div class="header">
+                    <h2>AKUMADAN ENGLISH & ARABIC JHS</h2>
+                    <h3>Student Report Card</h3>
+                </div>
+                <img class="passport" src="${student.photo}" alt="Student Photo">
+                <p><strong>Name:</strong> ${student.name}</p>
+                <p><strong>Class:</strong> ${student.class}</p>
+                <p><strong>Year:</strong> ${student.year}</p>
+                <p><strong>Student ID:</strong> ${student.id}</p>
+                <p><strong>Position in Class:</strong> ${position} / ${sameClass.length}</p>
+                <p><strong>Term:</strong> ${student.term}</p>
+
+                <h3>Academic Performance</h3>
+                <table>
+                    <tr><th>Subject</th><th>Score (100%)</th><th>Grade</th><th>Remark</th></tr>
+                    ${subjectsHTML}
+                    <tr><th>Total</th><th>${totalScore.toFixed(1)}</th><th colspan="2">Average: ${averageScore}</th></tr>
+                </table>
+    
+                <div class="remarks">
+                    <p><strong>Form Master Comment:</strong> ....................................</p>
+                    <p><strong>Form Master Name:</strong> ....................................</p>
+                    <p><strong>Headmaster Name:</strong> ....................................</p>
+                </div>
+    
+                <button class="print-btn" onclick="window.print()">Print Report</button>
+            </div>
+        `;
+    }
+function generateReport() {
+    const id = document.getElementById("searchID").value.trim();
+    if (!id) {
+        alert("Please enter a Student ID");
+        return;
+    }
+
+    const students = JSON.parse(localStorage.getItem("studentsDB") || "[]");
+    const student = students.find(s => s.id === id);
+
+    if (!student) {
+        alert("Student not found!");
+        return;
+    }
+
+    /* ===============================
+       BUILD SUBJECT ROWS
+       =============================== */
+    let subjectsHTML = "";
+    let totalScore = 0;
+    let subjectCount = 0;
+
+    for (let subject in student.subjects) {
+        const data = student.subjects[subject];
+
+        totalScore += Number(data.score);
+        subjectCount++;
+
+        subjectsHTML += `
+            <tr>
+                <td>${subject}</td>
+                <td>${data.score}</td>
+                <td>${data.grade}</td>
+                <td>${data.remark}</td>
+            </tr>
+        `;
+    }
+
+    const average = subjectCount ? (totalScore / subjectCount).toFixed(1) : 0;
+
+    /* ===============================
+       POSITION IN CLASS (YEAR + CLASS)
+       =============================== */
+    const sameClass = students.filter(s =>
+        s.year === student.year && s.class === student.class
+    );
+
+    sameClass.sort((a, b) => {
+        let aTotal = Object.values(a.subjects).reduce((sum, x) => sum + Number(x.score), 0);
+        let bTotal = Object.values(b.subjects).reduce((sum, x) => sum + Number(x.score), 0);
+        return bTotal - aTotal;
+    });
+
+    const position = sameClass.findIndex(s => s.id === student.id) + 1;
+
+    /* ===============================
+       DISPLAY REPORT
+       =============================== */
+    document.getElementById("reportArea").innerHTML = `
+        <div class="report-card">
+            <div class="header">
+    <img src="images.png" class="report-logo">
+    <h2>AKUMADAN ENGLISH & ARABIC JHS</h2>
+    <h3>Student Report Card</h3>
+</div>
+            <img class="passport" src="${student.photo || ""}" alt="Student Photo">
+
+            <p><strong>Name:</strong> ${student.name}</p>
+            <p><strong>Class:</strong> ${student.class}</p>
+            <p><strong>Year:</strong> ${student.year}</p>
+            <p><strong>Term:</strong> ${student.term}</p>
+            <p><strong>Student ID:</strong> ${student.id}</p>
+            <p><strong>Position:</strong> ${position} / ${sameClass.length}</p>
+            <p><strong>Average Score:</strong> ${average}</p>
+
+            <h3>Academic Performance</h3>
+            <table>
+                <tr>
+                    <th>Subject</th>
+                    <th>Score (100%)</th>
+                    <th>Grade</th>
+                    <th>Remark</th>
+                </tr>
+                ${subjectsHTML}
+            </table>
+
+            <br>
+
+            <p><strong>Form Master:</strong> __________________________</p>
+            <p><strong>Form Master’s Comment:</strong> __________________________________________</p>
+
+            <br>
+
+            <p><strong>Headmaster:</strong> __________________________</p>
+
+            <button class="print-btn" onclick="window.print()">Print Report</button>
+        </div>
+    `;
+}
+</script>

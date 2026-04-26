@@ -1,0 +1,191 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f6f9;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #333;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button[type="submit"] {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #007bff;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Subjects container */
+#subjectsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.subject-box {
+    flex: 1 1 250px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #fafafa;
+}
+
+.subject-box h3 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.subject-box label {
+    display: block;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.subject-box input {
+    width: 60px;
+    margin-left: 5px;
+}
+
+.result-line {
+    margin: 3px 0;
+    font-size: 14px;
+}
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#resultsTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#resultsTable th {
+    background: #1d6ef0;
+    color: white;
+    padding: 8px;
+}
+
+#resultsTable td {
+    padding: 6px;
+    text-align: center;
+}
+
+#resultsTable input {
+    width: 60px;
+    padding: 5px;
+}
+.table-wrapper{
+    overflow-x:auto;
+  }
+  
+  table{
+    width:100%;
+    border-collapse:collapse;
+  }
+  
+  th,td{
+    border:1px solid #ddd;
+    padding:6px;
+    text-align:center;
+  }
+  
+  th{
+    background:#0b57cf;
+    color:white;
+  }
+  /* ==============================
+   RESULTS ENTRY (EXCEL STYLE)
+   ============================== */
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.results-table th,
+.results-table td {
+    border: 1px solid #c0c0c0;
+    padding: 8px;
+    text-align: center;
+}
+
+.results-table th {
+    background: #f0f3f7;
+    font-weight: bold;
+}
+
+.results-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    background: #fafafa;
+}
+
+.results-table input {
+    width: 60px;
+    padding: 4px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.results-table input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 3px rgba(74,144,226,0.5);
+}
+
+.results-table .ca-total,
+.results-table .exam-total,
+.results-table .final {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Mobile friendly */
+@media (max-width: 768px) {
+    .results-table {
+        font-size: 12px;
+    }
+
+    .results-table input {
+        width: 50px;
+    }
+}
